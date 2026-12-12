@@ -4,6 +4,9 @@
 GitHub Pages로 서빙되며, 상품은 `data/products.json` 한 곳에서만 관리합니다.
 
 - 배포 주소: https://hngil-ops.github.io/antonio-picks/
+- 저장소: `hngil-ops/hngil-ops.github.io` 의 **`antonio-picks/` 폴더** (main 브랜치 → Pages 자동 배포)
+  - 이 GitHub 연결에는 새 저장소 생성 권한이 없어서, 공개 사이트 저장소 안의 하위 폴더로 올렸습니다.
+  - 나중에 따로 `antonio-picks` 저장소를 만들면 이 폴더를 그대로 옮기고 Pages만 켜면 됩니다.
 - 인포크링크(기존): https://link.inpock.co.kr/ant_onio_k
 
 ## 구조
@@ -58,10 +61,14 @@ python3 tools/add_product.py \
 ### 3) 반영 확인
 
 ```bash
-git add -A && git commit -m "add product: 제품명" && git push
+git add antonio-picks && git commit -m "add product: 제품명" && git push
 ```
 
 푸시 후 1~2분 안에 GitHub Pages에 반영됩니다(캐시 때문에 안 보이면 새로고침).
+`data/products.json` 은 캐시 없이 읽으므로, 상품만 추가할 때는 아래 버전 쿼리를 건드릴 필요가 없습니다.
+
+> **CSS/JS를 고칠 때만** `index.html` 의 `assets/style.css?v=20261212` · `assets/app.js?v=20261212`
+> 뒤 숫자를 오늘 날짜로 바꿔 주세요. 그래야 방문자 브라우저가 예전 파일을 쓰지 않습니다.
 
 ## 지켜야 할 것
 
