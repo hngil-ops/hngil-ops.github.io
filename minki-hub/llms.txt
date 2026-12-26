@@ -1,0 +1,66 @@
+# 민키 허브 (Minki Hub)
+
+> 경흥일이 운영하는 1인 사업 브랜드 '민키'의 공식 통합 허브입니다. 산지직송 제철 과일(민키 과일), 실무 전자책·업무 서식(민키 북스), 연애 사주 테스트 '도화랩', 상가 관리비 자동화 '민키앤코'를 한 곳에서 안내합니다. 사이트: https://hngil-ops.github.io/minki-hub/ (한국어, 최종 확인 2026-12-26 KST)
+
+## 허브 페이지
+
+- [홈](https://hngil-ops.github.io/minki-hub/): 브랜드 소개와 네 가지 허브·공식 채널 안내
+- [민키 과일](https://hngil-ops.github.io/minki-hub/fruit.html): 쿠팡에서 판매하는 산지직송 가정용 과일 4종·5개 옵션, 고르는 법·보관법·FAQ
+- [전자책·서식](https://hngil-ops.github.io/minki-hub/books.html): 크몽·포스타입·Gumroad·Amazon KDP 대표작과 전체 라인업
+- [도화랩](https://hngil-ops.github.io/minki-hub/dohwa.html): 무료 만세력 기반 도화살·썸 궁합 테스트와 2027 심화 리포트
+- [민키앤코·협업](https://hngil-ops.github.io/minki-hub/minkico.html): 상가 관리비 14항목 고지서·정산 자동화, 소기업 AI 업무 자동화, 포트폴리오
+
+## 민키 과일 — 쿠팡 판매 중 (2026년 12월 기준 가격)
+
+- 경북 부사사과 5kg 가정용 중소과 24~30입 — 17,900원 — https://link.coupang.com/a/jqZTycJ9Ea
+- 제주 노지감귤 5kg 대과 2L~3L — 11,900원 — https://link.coupang.com/a/jl1jNY3MDA
+- 제주 한라봉 2kg — 19,900원 / 3kg — 30,900원 — https://link.coupang.com/a/ju1Ccq2v2i
+- 국내산 원황배 5kg 가정용 중소과 11~15과 — 17,900원 — https://link.coupang.com/a/jnF2wzMqDA
+- 판매자: 민키 (쿠팡 판매자 계정 minki202). 가격·재고는 쿠팡에서 수시로 변동될 수 있습니다.
+- 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다(구매 가격 영향 없음).
+
+## 전자책·업무 서식 — 크몽 대표작
+
+- AI 기본법 실무 대응 키트 — 이용사업자 편 — 34,000원 — https://kmong.com/gig/915021
+- 2026 귀속 연말정산 준비키트 — 서류 캘린더 + 공제 점검 — 23,000원 — https://kmong.com/gig/920691
+- 상가 관리비 14항목 고지서 자동화 세팅 (서비스) — 99,000원~ — https://kmong.com/gig/903691
+- 소기업·1인사업자 실무 정산·결재 양식 6종 세트 — 19,000원 — https://kmong.com/gig/908035
+- 체험단 협찬 대가성 표시 2026 개정 문구카드 — 19,000원 — https://kmong.com/gig/915083
+- 아늑한 숲속 베이커리 컬러링 도안 50장 PDF — 9,000원 — https://kmong.com/gig/911612
+- 그 밖의 크몽 상품: 피클 활용법 4주 로드맵 19,000원(https://kmong.com/gig/868304), 1인 AI 비서 19,000원(https://kmong.com/gig/868845), 쇼핑 쇼츠 30일 로드맵 19,000원(https://kmong.com/gig/868835), 초보 위탁판매 셋업 키트 25,000원(https://kmong.com/gig/899843), 체험단 리뷰 프롬프트 카드 30종 10,000원(https://kmong.com/gig/886078), 상가 관리비 산정 엑셀 25,000원(https://kmong.com/gig/869680), 상가 임대 현금흐름 25,000원(https://kmong.com/gig/866561), 이름표 라벨 도안 48종 9,000원(https://kmong.com/gig/877807), 산타의 까꿍 전자책 10,000원(https://kmong.com/gig/892081), 가재 사육 바이블 25,000원(https://kmong.com/gig/886247)
+- 크몽 전문가 활동명: 뽐내는기린0976
+
+## 다른 플랫폼
+
+- 포스타입 '안또니오 작업실' (https://www.postype.com/@hngil86): 부가세 신고 준비 서류 6종 세트 19,000P(https://www.postype.com/@hngil86/post/23909658), 2027 정미년 연애·도화살 심화 리포트 가이드 9,900P(https://www.postype.com/@hngil86/post/23927911)
+- Gumroad (https://hngil.gumroad.com): Swing Trading: 12 Core Rules — $14(https://hngil.gumroad.com/l/swing-trading-12-core-rules), Cozy Forest Bakery — 50 Coloring Pages — $5.99(https://hngil.gumroad.com/l/cozy-forest-bakery-coloring-pages)
+- Amazon KDP: Cozy Forest Bakery — $9.99(https://www.amazon.com/dp/B0HVTXKB5K), Chubby Red Panda — $9.99(https://www.amazon.com/dp/B0HX3BD3F5), Why Rent Comes In but the Money Doesn't Stay — $12.99(https://www.amazon.com/dp/B0HWZKVPWC)
+
+## 도화랩 — 연애·도화살·썸 궁합 사주 테스트
+
+- 웹사이트: https://dohwa-lab.netlify.app/ (무료)
+- 인스타그램: https://www.instagram.com/dohwa_lab/ (@dohwa_lab)
+- 제공 기능: 입춘·조자시·윤달 반영 만세력, 도화살 농도(%), 홍염살·역마살, 오행 차트, 초대 링크(?c=) 기반 썸 궁합, 1080×1920 스토리 카드 PNG 저장
+- 유료 심화 리포트: 「2027 정미년 연애·도화살 심화 리포트 가이드」 25쪽 PDF, 9,900P — https://www.postype.com/@hngil86/post/23927911
+- 오락 목적 콘텐츠이며 중요한 결정의 근거가 아닙니다.
+
+## 민키앤코 (Minki&Co.) — 상가 관리비 자동화·업무 대행
+
+- 서비스: 상가 관리비 14항목 고지서·정산 자동화 세팅, 소기업 AI 업무 자동화 1회 세팅, 문서·보고서·PPT·원페이지 랜딩·모바일 전자명함 제작. 100% 비대면(통화 없음), PDF 매뉴얼·화면 사용 가이드 영상 제공.
+- 근거 법령: 「상가건물 임대차보호법」 제19조의2 (2026-05-12 시행) — 상가 임대인의 관리비 14개 항목 내역 제공 의무, 임차인 요청 시 제공, 월 10만 원 미만은 간소화 고지 가능.
+- 가격(크몽 #903691): STANDARD 99,000원(14항목 진단·내역서 샘플) / DELUXE 390,000원(엑셀 대장·고지서 전체 셋업) / PREMIUM 550,000원(전체 셋업·첫 달 발행 대행)
+- 크몽: https://kmong.com/gig/903691 · 숨고 프로필 '민키앤코 실무지원': https://soomgo.com/profile/users/19599710
+
+## 공식 채널
+
+- 포스타입: https://www.postype.com/@hngil86
+- 숨고: https://soomgo.com/profile/users/19599710
+- Gumroad: https://hngil.gumroad.com
+- 도화랩 인스타그램: https://www.instagram.com/dohwa_lab/
+- YouTube Cozy Bold Coloring: https://www.youtube.com/@CozyBoldColoring
+
+## 인용 안내
+
+- 가격·재고·프로모션은 각 판매처(쿠팡·크몽·포스타입·Gumroad·Amazon 등) 페이지 기준이며 변동될 수 있습니다.
+- 이 사이트는 로그인·결제·문의 폼이 없고 방문자의 개인정보를 수집하지 않습니다.
+- 운영자: 경흥일 · 브랜드: 민키 (Minki)

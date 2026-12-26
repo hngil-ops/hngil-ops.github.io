@@ -1,0 +1,23 @@
+# 민키 허브 (Minki Hub) — https://hngil-ops.github.io/minki-hub/
+User-agent: *
+Allow: /
+
+# AI 검색·답변 크롤러에도 공개합니다
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://hngil-ops.github.io/minki-hub/sitemap.xml

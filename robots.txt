@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://hngil-ops.github.io/sitemap.xml
 Sitemap: https://hngil-ops.github.io/dalbit-hospital/sitemap.xml
+Sitemap: https://hngil-ops.github.io/minki-hub/sitemap.xml
