@@ -3,7 +3,8 @@
 경흥일의 1인 사업 브랜드 **민키**의 공식 통합 허브 — GitHub Pages 정적 사이트(비용 0원).
 
 - 라이브: https://hngil-ops.github.io/minki-hub/
-- 저장소: https://github.com/hngil-ops/minki-hub
+- 배포 위치: `hngil-ops/hngil-ops.github.io` 저장소의 `minki-hub/` 폴더 (GitHub Pages legacy, `main` / root)
+  - 별도 레포 `hngil-ops/minki-hub` 생성은 GitHub 연동 토큰 권한(403 Resource not accessible by integration)으로 막혀, 비어 있던 경로(`/minki-hub/` 404 확인)를 새로 만들어 배포함. 기존 `antonio-picks`·`dalbit-hospital` 페이지는 건드리지 않음.
 
 ## 구성
 
@@ -29,10 +30,12 @@
 ## 수정 방법
 
 1. 이 폴더의 HTML/CSS를 고칩니다. 공통 머리말·꼬리말은 페이지마다 들어 있으니 5개 HTML을 함께 고칩니다.
-2. `main` 브랜치에 커밋·푸시하면 GitHub Pages(legacy, `main` / root)가 자동 배포합니다.
+2. `hngil-ops.github.io` 저장소의 `minki-hub/`로 복사해 `main` 브랜치에 커밋·푸시하면 GitHub Pages가 자동 배포합니다.
 
 ```bash
-git add -A && git commit -m "update hub" && git push
+git clone https://github.com/hngil-ops/hngil-ops.github.io.git
+cp -r work/minki_hub/{*.html,assets,robots.txt,sitemap.xml,llms.txt,.nojekyll} work/_site_root_clone/minki-hub/
+cd work/_site_root_clone && git add minki-hub && git commit -m "update minki-hub" && git push
 ```
 
 ## 데이터 출처
