@@ -18,6 +18,8 @@
 | `assets/style.css`, `assets/app.js` | 공통 스타일(라이트/다크)과 테마 토글 |
 | `assets/og-image.png` | Open Graph 대표 이미지(1200×630) |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | 검색·AI 크롤러용 안내 |
+| `aeo-check.html` | 🧭 AI 검색 노출(AEO·GEO) 무료 진단표 — 10문항 체크·노출 점수 자동 합산·기술 점검 |
+| `shorts-sub.html` | 🎬 얼굴 없는 숏폼·쇼츠 월 구독 대행 제안서 (noindex) |
 | `404.html` | GitHub Pages 404 페이지 |
 
 ## SEO · GEO · AEO

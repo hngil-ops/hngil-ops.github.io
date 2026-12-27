@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 검색 노출(AEO·GEO) 무료 진단표 — 10분 셀프 점검</title>
+<meta name="description" content="ChatGPT·Claude·Gemini·Perplexity에 내 가게·내 상품이 나오는지 10분 만에 점검하는 무료 진단표. 핵심 질문 10개 체크리스트, 브랜드 노출 점수 자동 합산, 구조화 데이터·FAQ·근거일 점검표 포함.">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --ink:#16202e; --sub:#5b6676; --line:#dfe5ee; --bg:#f5f7fa; --card:#ffffff;
+    --navy:#1f3a5f; --navy2:#2c5282; --mint:#157a5a; --mint-bg:#e6f4ef; --gold:#a8761f; --gold-bg:#fbf3e2;
+    --rose:#c93b72; --rose-bg:#fbeaf1; --violet:#5f41d6; --violet-bg:#efeaff;
+    --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    overflow-wrap:anywhere;word-break:keep-all;padding-bottom:76px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  header.hero{background:linear-gradient(150deg,#14263f 0%,#1f3a5f 55%,#24506f 100%);color:#fff;padding:28px 0 26px}
+  .hero .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;color:#ffe3a8;border:1px solid rgba(255,227,168,.55);border-radius:999px;padding:3px 11px;margin-bottom:10px}
+  .hero h1{font-size:clamp(22px,4.6vw,32px);line-height:1.28;margin:0 0 8px;letter-spacing:-.02em}
+  .hero p{margin:0;color:#cfe0f2;font-size:14px;max-width:680px}
+  .hero .meta{margin-top:10px;font-size:12px;color:#9db7d3}
+  main{padding:18px 0 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 16px}
+  .card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+  .card h2 .no{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;margin-right:8px;vertical-align:1px}
+  .card .lead{color:var(--sub);font-size:13.5px;margin:0 0 14px}
+  .hint{color:var(--sub);font-size:12.5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+  label.field{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:4px}
+  input[type=text]{width:100%;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input[type=text]:focus{outline:2px solid #9cc4ea;outline-offset:1px;border-color:#5d95cc}
+
+  /* summary */
+  .summary{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center}
+  @media (max-width:640px){.summary{grid-template-columns:1fr}}
+  .big-score{display:flex;align-items:center;gap:16px}
+  .ring{--v:0;width:96px;height:96px;flex:0 0 96px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--mint) calc(var(--v)*1%),#e8edf3 0);position:relative}
+  .ring::before{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
+  .ring b{position:relative;font-size:24px;letter-spacing:-.03em}
+  .ring small{position:relative;font-size:11px;color:var(--sub);display:block;text-align:center;margin-top:-4px}
+  .grade{font-size:15px;font-weight:800;margin:0 0 2px}
+  .sub-scores{display:grid;gap:8px}
+  .bar-row{display:grid;grid-template-columns:112px 1fr 48px;gap:8px;align-items:center;font-size:12.5px}
+  .bar{height:9px;border-radius:999px;background:#e8edf3;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--mint);transition:width .25s}
+  .bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+
+  /* checklist items */
+  .q-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .q{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 10px;background:#fff}
+  .q .qn{width:24px;height:24px;border-radius:7px;background:#eef2f8;color:var(--navy);font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px}
+  .q .qt{font-weight:700;font-size:14.5px;letter-spacing:-.01em}
+  .q .qh{color:var(--sub);font-size:12.5px;margin-top:2px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .seg label{position:relative;display:block;cursor:pointer}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg span{display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:9px;padding:7px 4px;background:#fafbfd;transition:.15s}
+  .seg label:focus-within span{outline:2px solid #9cc4ea;outline-offset:1px}
+  .seg input:checked + span{color:#fff;border-color:transparent}
+  .seg .s0 input:checked + span{background:#8a94a6}
+  .seg .s1 input:checked + span{background:var(--gold)}
+  .seg .s2 input:checked + span{background:var(--mint)}
+
+  /* AI matrix */
+  .ai-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;display:grid;gap:8px}
+  .ai-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .ai-head b{font-size:15px}
+  .ai-head small{color:var(--sub);font-size:12px}
+  .ai-q{display:grid;grid-template-columns:1fr;gap:4px;padding-top:8px;border-top:1px dashed var(--line)}
+  .ai-q .qq{font-size:12.5px;color:var(--ink);font-weight:600}
+  .ai-q .seg{margin-top:2px}
+  .matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:720px){.matrix{grid-template-columns:1fr}}
+  .std-q{display:grid;gap:8px;margin-top:6px}
+  .std-q .sq{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fafbfd;font-size:13px}
+  .btn{cursor:pointer;font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 13px;font-weight:700;font-size:13px}
+  .btn:hover{background:#f3f6fa}
+  .btn.small{padding:5px 10px;font-size:12px;border-radius:8px}
+  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn.primary:hover{background:#162d4c}
+  .btn.mint{background:var(--mint);color:#fff;border-color:var(--mint)}
+  .btn.ghost{background:transparent}
+
+  /* tech checklist */
+  .tech{display:grid;gap:8px}
+  .tech label{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;background:#fff;font-size:13.5px}
+  .tech input{width:18px;height:18px;margin-top:2px;accent-color:var(--mint)}
+  .tech label:has(input:checked){background:var(--mint-bg);border-color:#a8d8c7}
+  .tech small{display:block;color:var(--sub);font-size:12px}
+
+  /* result */
+  .result-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .next{display:grid;gap:8px;margin-top:12px}
+  .next li{margin:0}
+  .next ol{margin:0;padding-left:20px}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;margin-right:6px}
+  .pill.red{background:var(--rose-bg);color:var(--rose)}
+  .pill.gold{background:var(--gold-bg);color:var(--gold)}
+  .pill.mint{background:var(--mint-bg);color:var(--mint)}
+
+  /* CTA */
+  .cta{background:linear-gradient(160deg,#10233b,#1f3a5f);color:#fff;border:none}
+  .cta h2{color:#fff}
+  .cta .lead{color:#bcd2e8}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  @media (max-width:720px){.plans{grid-template-columns:1fr}}
+  .plan{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px}
+  .plan .pn{font-size:12px;font-weight:800;color:#ffe3a8;letter-spacing:.04em}
+  .plan b{display:block;font-size:19px;margin:3px 0 4px}
+  .plan small{color:#c7d9ec;font-size:12.5px;display:block;line-height:1.55}
+  .plan small b{display:inline;color:#fff}
+  .plan.rec{border-color:#ffd27a;background:rgba(255,210,122,.14)}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .cta .btn{background:#fff;color:var(--navy);border-color:#fff}
+  .cta .btn.gold{background:#ffd27a;border-color:#ffd27a;color:#3a2a05}
+  .cta-note{font-size:12px;color:#a9c2dc;margin-top:10px}
+  .ph{display:inline-block;border-bottom:1px dashed #ffd27a;color:#ffe3a8}
+
+  footer{color:var(--sub);font-size:12px;padding:6px 0 26px;text-align:center}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+  /* sticky bottom bar (mobile) */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(20,38,63,.96);color:#fff;backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.12);padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sticky .scores{display:flex;gap:14px;font-size:12.5px;white-space:nowrap}
+  .sticky .scores b{font-size:16px}
+  .sticky .btn{background:#ffd27a;border-color:#ffd27a;color:#3a2a05;padding:8px 12px}
+  @media (min-width:960px){ .sticky{display:none} body{padding-bottom:20px} }
+  @media print{
+    body{background:#fff;padding:0}
+    .sticky,.toolbar,.cta-actions,.btn,.hero{display:none!important}
+    .card{box-shadow:none;break-inside:avoid}
+    .cta{background:#fff;color:#000;border:1px solid #999}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">무료 진단표 · AEO · GEO</span>
+    <h1>AI 검색 노출 무료 진단표<br>내 가게·내 상품이 ChatGPT·Claude·Gemini에 나오는지 10분 점검</h1>
+    <p>질문 10개에 답하고, AI 4곳에 표준 질문 3개를 물어본 결과를 적으면 <b>준비도 점수</b>와 <b>브랜드 노출 점수</b>가 자동으로 합산돼요. 결과는 화면에서 바로 확인하고 인쇄·복사해 남길 수 있어요.</p>
+    <div class="meta">기준일 2026-12-27 · 민키앤코 실무지원 · 이 파일은 오프라인에서도 동작하며 입력한 내용을 서버로 보내지 않습니다(이 브라우저에만 저장).</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 0. 기본 정보 -->
+  <section class="card" aria-labelledby="s0">
+    <h2 id="s0"><span class="no">0</span>진단할 업체·상품 정보</h2>
+    <p class="lead">비워 두면 예시(전주 사과 판매 ‘민키’·‘전주 한식당’)로 질문이 자동 완성돼요.</p>
+    <div class="grid3">
+      <div>
+        <label class="field" for="fName">상호 · 브랜드명</label>
+        <input type="text" id="fName" placeholder="예: 민키" maxlength="30" autocomplete="organization">
+      </div>
+      <div>
+        <label class="field" for="fCat">업종</label>
+        <input type="text" id="fCat" placeholder="예: 제철 과일 판매" maxlength="30">
+      </div>
+      <div>
+        <label class="field" for="fRegion">지역</label>
+        <input type="text" id="fRegion" placeholder="예: 전주" maxlength="20">
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <label class="field" for="fKw">대표 키워드 (1개)</label>
+        <input type="text" id="fKw" placeholder="예: 전주 과일 배달" maxlength="30">
+      </div>
+      <div>
+        <label class="field" for="fQ">고객이 실제로 묻는 질문 (1개)</label>
+        <input type="text" id="fQ" placeholder="예: 전주에서 제철 과일 싱싱한 곳" maxlength="50">
+      </div>
+    </div>
+  </section>
+
+  <!-- 요약 -->
+  <section class="card" aria-label="진단 요약">
+    <div class="summary">
+      <div class="big-score">
+        <div class="ring" id="ring" style="--v:0"><div><b id="totalScore">0</b><small>/ 100점</small></div></div>
+        <div>
+          <p class="grade" id="grade">아직 답하지 않았어요</p>
+          <p class="hint" id="gradeDesc">아래 10문항에 답하면 준비도 점수가 바로 올라가요.</p>
+        </div>
+      </div>
+      <div class="sub-scores">
+        <div class="bar-row"><span>AEO 준비도</span><div class="bar"><i id="barA"></i></div><b id="numA">0</b></div>
+        <div class="bar-row"><span>브랜드 노출 점수</span><div class="bar"><i id="barB"></i></div><b id="numB">0</b></div>
+        <div class="bar-row"><span>기술 점검</span><div class="bar"><i id="barC"></i></div><b id="numC">0</b></div>
+        <p class="hint" style="margin:2px 0 0">종합 = 준비도 50% + 노출 30% + 기술 20%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. 핵심 질문 10개 -->
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1"><span class="no">1</span>AI 검색 준비도 — 핵심 질문 10개 체크리스트</h2>
+    <p class="lead">각 항목은 <b>아니오(0) · 일부(1) · 예(2)</b>로 답해요. 10개 × 2점 = 20점을 100점으로 환산합니다.</p>
+    <ol class="q-list" id="aeoList"></ol>
+  </section>
+
+  <!-- 2. AI 검색 인용 여부 -->
+  <section class="card" aria-labelledby="s2">
+    <h2 id="s2"><span class="no">2</span>AI 검색 인용 여부 점검 — 브랜드 노출 점수</h2>
+    <p class="lead">AI 4곳에서 표준 질문 3개를 <b>한 번씩</b> 직접 물어보고 결과를 적어요. (무료 버전으로 충분, 로그인 불필요)</p>
+
+    <div class="grid3" style="margin-bottom:12px">
+      <div>
+        <label class="field" for="q1">표준 질문 1 (추천·지역)</label>
+        <input type="text" id="q1" maxlength="70">
+      </div>
+      <div>
+        <label class="field" for="q2">표준 질문 2 (브랜드·후기)</label>
+        <input type="text" id="q2" maxlength="70">
+      </div>
+      <div>
+        <label class="field" for="q3">표준 질문 3 (가격·비교)</label>
+        <input type="text" id="q3" maxlength="70">
+      </div>
+    </div>
+
+    <div class="matrix" id="aiMatrix"></div>
+
+    <p class="hint" style="margin:12px 0 0">점수: 없음 0점 · 언급 1점 · 상위 노출·출처 인용 2점 → 12칸(최대 24점)을 100점으로 환산.</p>
+
+    <details style="margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafbfd">
+      <summary style="cursor:pointer;font-weight:700;font-size:14px">표준 질문 10개 템플릿 보기 (복사해서 AI에 붙여넣기)</summary>
+      <div class="std-q" id="stdQ"></div>
+    </details>
+  </section>
+
+  <!-- 3. 구조화 데이터·FAQ·근거일 -->
+  <section class="card" aria-labelledby="s3">
+    <h2 id="s3"><span class="no">3</span>구조화 데이터 · FAQ · 근거일 점검표</h2>
+    <p class="lead">AI가 읽기 쉬운 형식(기술 점검)입니다. 해당하는 항목을 체크하세요. (8개 중 통과 개수)</p>
+    <div class="tech" id="techList"></div>
+  </section>
+
+  <!-- 4. 결과 -->
+  <section class="card" aria-labelledby="s4">
+    <h2 id="s4"><span class="no">4</span>진단 결과와 우선순위</h2>
+    <div class="result-head">
+      <div>
+        <p class="grade" id="resultGrade" style="margin:0">결과를 기다리는 중</p>
+        <p class="hint" id="resultLine" style="margin:0">위 항목에 답하면 이곳에 오늘 할 일 3개가 나타나요.</p>
+      </div>
+      <div class="toolbar" style="margin-top:0">
+        <button type="button" class="btn" id="btnCopy">결과 복사</button>
+        <button type="button" class="btn" id="btnPrint">인쇄 · PDF 저장</button>
+        <button type="button" class="btn ghost" id="btnReset">처음부터</button>
+      </div>
+    </div>
+    <div class="next" id="nextBox"></div>
+    <p class="hint" id="copyMsg" aria-live="polite" style="margin-top:8px"></p>
+  </section>
+
+  <!-- CTA -->
+  <section class="card cta" aria-labelledby="s5">
+    <h2 id="s5">무료 진단에서 끝내지 말고 — 고칠 순서까지 받아보세요</h2>
+    <p class="lead">진단표로 점수가 낮게 나온 항목을 <b>실제 페이지·블로그·플레이스·구조화 데이터</b>에 반영해 드립니다. 결과를 보내주시면 1영업일 안에 범위를 정리해 답해요.</p>
+    <div class="plans">
+      <div class="plan">
+        <span class="pn">STANDARD</span>
+        <b>49,000원</b>
+        <small>AI 검색 노출 <b>진단 리포트</b> (PDF 8~10쪽)<br>· AI 4곳 × 질문 10개 측정<br>· 준비도·기술 점검표 + 우선순위 5개</small>
+      </div>
+      <div class="plan rec">
+        <span class="pn">DELUXE · 추천</span>
+        <b>99,000원</b>
+        <small>진단 + <b>수정 가이드</b> (PDF)<br>· STANDARD 전체<br>· 페이지 문구·소제목·FAQ·구조화 데이터 <b>문장 그대로 제시</b></small>
+      </div>
+      <div class="plan">
+        <span class="pn">PREMIUM</span>
+        <b>199,000원</b>
+        <small>진단 + <b>AEO 콘텐츠 3편</b><br>· DELUXE 전체<br>· 질문형 소제목·표·FAQ 포함 글 3편 초안 (블로그·홈페이지용)</small>
+      </div>
+    </div>
+    <div class="cta-actions">
+      <a class="btn gold" href="#" id="ctaKmong" data-note="크몽 상품 링크를 여기에 넣어 주세요">크몽에서 의뢰하기 →</a>
+      <a class="btn" href="#" id="ctaTalk" data-note="상담 링크(카카오톡 채널·폼)를 여기에 넣어 주세요">상담 링크 →</a>
+    </div>
+    <p class="cta-note">※ AI 답변은 매번 달라질 수 있어 <b>순위·노출을 보장하지 않습니다.</b> 범위는 ‘측정 · 구조 개선 · 콘텐츠 발행’까지입니다. 문의·상담: <span class="ph">[크몽 상품 링크 · 상담 링크 입력]</span></p>
+  </section>
+
+  <footer>
+    AI 검색 노출 무료 진단표 (AEO·GEO) · 기준일 2026-12-27 · 민키앤코 실무지원<br>
+    이 진단표는 무료로 배포·인쇄할 수 있어요. 사주·세무·의료 같은 전문 판단은 해당 전문가의 확인을 받으세요.
+  </footer>
+</main>
+
+<div class="sticky" aria-hidden="true">
+  <div class="scores">
+    <span>준비도 <b id="stA">0</b></span>
+    <span>노출 <b id="stB">0</b></span>
+    <span>종합 <b id="stT">0</b></span>
+  </div>
+  <button type="button" class="btn" id="btnGoResult">결과 보기 ↓</button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 1. AEO 준비도 10문항 ── */
+  var AEO = [
+    {t:'업체명·지역·업종이 첫 화면에 한 문장으로 적혀 있다', h:'예: “전주에서 제철 과일을 보내는 민키”. AI가 ‘누가 어디서 무엇을’ 하는지 바로 읽어요.'},
+    {t:'고객이 실제로 검색창에 치는 질문을 소제목(H2)으로 그대로 썼다', h:'예: “전주 제철 과일 어디서 사나요?” — 질문을 그대로 쓰면 AI가 답변에 인용하기 쉬워요.'},
+    {t:'첫 200자 안에 결론·핵심 수치를 3줄로 요약했다', h:'Answer-First. 첫 문단만 읽고도 답이 나오게 써요.'},
+    {t:'가격·운영시간·위치·소요시간 등 숫자 정보가 표로 정리돼 있다', h:'AI는 표·목록처럼 구조화된 정보를 잘 발췌해요.'},
+    {t:'자주 묻는 질문(FAQ)이 3개 이상, 질문 문장 그대로 + 1~2문장 단정 답변이다', h:'“Q. 배송은 며칠 걸리나요? → 평일 오후 2시 이전 주문은 다음 날 도착해요.”'},
+    {t:'구조화 데이터(JSON-LD: LocalBusiness·Organization·Product·FAQPage)를 넣었다', h:'AI·검색엔진이 사업 정보·상품·FAQ를 정확히 읽게 하는 코드예요.'},
+    {t:'공식 홈페이지·네이버 플레이스·블로그·인스타의 상호·주소·전화 표기가 모두 같다', h:'같은 브랜드라는 신호(엔티티 일관성)가 쌓여야 AI가 추천해요.'},
+    {t:'정보의 기준일과 출처(공식 안내·법령)를 적었다', h:'“2026-12-27 기준”처럼 날짜를 적으면 오래된 정보와 구분돼요.'},
+    {t:'최근 90일 안에 새 콘텐츠를 발행했다', h:'AI 검색은 최신 정보를 선호해요. 블로그·홈페이지 1편이라도요.'},
+    {t:'사이트가 AI 크롤러에 열려 있다 (robots.txt에 GPTBot·ClaudeBot·PerplexityBot 허용)', h:'이 크롤러를 막으면 AI 답변에 인용될 수 없어요.'}
+  ];
+
+  /* ── 2. AI 4곳 ── */
+  var AIS = [
+    {id:'chatgpt', n:'ChatGPT', s:'챗GPT 무료 · 검색 ON'},
+    {id:'claude', n:'Claude', s:'claude.ai · 웹 검색 켜기'},
+    {id:'gemini', n:'Gemini', s:'제미나이 · 구글 검색 연동'},
+    {id:'perplexity', n:'Perplexity', s:'퍼플렉시티 · 출처 표시'}
+  ];
+  var OPT = [['없음',0],['언급',1],['상위·인용',2]];
+
+  /* ── 3. 기술 점검 8항목 ── */
+  var TECH = [
+    {t:'홈페이지·플레이스에 사업자명·주소·연락처·운영시간이 한눈에 있다', h:'LocalBusiness 정보의 기본이에요.'},
+    {t:'JSON-LD 구조화 데이터가 1개 이상 있다 (LocalBusiness·Organization·Product·FAQPage)', h:'브라우저 개발자도구 소스에서 “application/ld+json” 검색.'},
+    {t:'FAQ 섹션이 질문 문장 그대로 + 1~2문장 단답으로 3개 이상 있다', h:'FAQPage 구조화 데이터와 함께 쓰면 효과가 커요.'},
+    {t:'가격·소요시간·규격 등 숫자가 표로 정리돼 있다', h:'비교·구매 직전 질문에 답하는 표.'},
+    {t:'정보의 기준일(예: 2026-12-27 기준)과 출처가 적혀 있다', h:'법령·통계·요금은 출처와 기준일을 붙여요.'},
+    {t:'robots.txt가 GPTBot·ClaudeBot·PerplexityBot 등 AI 크롤러를 막지 않는다', h:'사이트주소/robots.txt 에서 확인.'},
+    {t:'llms.txt(사이트 요약 파일)가 있거나 만들 수 있다', h:'AI에게 사이트 구조를 한 장으로 알려주는 파일(선택).'},
+    {t:'공식 홈페이지·네이버 플레이스·블로그·인스타 표기가 모두 같다', h:'상호·주소·전화·영업시간을 똑같이.'}
+  ];
+
+  var STD_QUESTIONS = [
+    '{region} {cat} 추천해줘',
+    '{region} {cat} 어디가 좋아?',
+    '{name} 후기 · 평점 알려줘',
+    '{name} 가격 · 배송 알려줘',
+    '{region} {cat} 가격 비교',
+    '{kw} 잘하는 곳 추천',
+    '{cat} 고를 때 뭐를 봐야 해? ({region})',
+    '{region} {cat} 주말에 영업해?',
+    '{name} vs 다른 곳 차이',
+    '{region} {cat} 예약 · 상담 방법'
+  ];
+
+  /* ── 상태 ── */
+  var ST = {
+    info:{name:'',cat:'',region:'',kw:'',q:''},
+    aeo:new Array(AEO.length).fill(0),
+    ai:{}, tech:new Array(TECH.length).fill(false)
+  };
+  AIS.forEach(function(a){ ST.ai[a.id] = [0,0,0]; });
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function vals(){
+    var v = ST.info;
+    return {
+      name:(v.name||'').trim() || '민키',
+      cat:(v.cat||'').trim() || '제철 과일 판매',
+      region:(v.region||'').trim() || '전주',
+      kw:(v.kw||'').trim() || '전주 과일 배달',
+      q:(v.q||'').trim() || '전주에서 제철 과일 싱싱한 곳'
+    };
+  }
+
+  /* ── 렌더: 1번 문항 ── */
+  function renderAEO(){
+    var html = '';
+    AEO.forEach(function(item, i){
+      html += '<li class="q"><span class="qn">'+(i+1)+'</span><div>' +
+        '<div class="qt">'+esc(item.t)+'</div><div class="qh">'+esc(item.h)+'</div>' +
+        '<div class="seg" role="radiogroup" aria-label="문항 '+(i+1)+'">' +
+          [['아니오',0],['일부',1],['예',2]].map(function(o){
+            return '<label class="s'+o[1]+'"><input type="radio" name="aeo'+i+'" value="'+o[1]+'"'+(ST.aeo[i]===o[1]?' checked':'')+'><span>'+o[0]+'</span></label>';
+          }).join('') +
+        '</div></div></li>';
+    });
+    $('aeoList').innerHTML = html;
+  }
+
+  /* ── 렌더: 2번 AI 매트릭스 ── */
+  function renderMatrix(){
+    var qs = currentQuestions();
+    var html = '';
+    AIS.forEach(function(a){
+      html += '<div class="ai-card"><div class="ai-head"><b>'+esc(a.n)+'</b><small>'+esc(a.s)+'</small></div>';
+      qs.forEach(function(q, qi){
+        html += '<div class="ai-q"><div class="qq">Q'+(qi+1)+'. '+esc(q)+'</div>' +
+          '<div class="seg" role="radiogroup" aria-label="'+esc(a.n)+' 질문 '+(qi+1)+'">' +
+          OPT.map(function(o){
+            return '<label class="s'+o[1]+'"><input type="radio" name="ai_'+a.id+'_'+qi+'" value="'+o[1]+'"'+(ST.ai[a.id][qi]===o[1]?' checked':'')+'><span>'+o[0]+'</span></label>';
+          }).join('') + '</div></div>';
+      });
+      html += '</div>';
+    });
+    $('aiMatrix').innerHTML = html;
+  }
+
+  function currentQuestions(){
+    var v = vals();
+    return [
+      (v.region + ' ' + v.cat + ' 추천해줘').slice(0,70),
+      (v.name + ' 후기 · 가격 알려줘').slice(0,70),
+      (v.q).slice(0,70)
+    ];
+  }
+
+  function renderQuestionInputs(){
+    var qs = currentQuestions();
+    ['q1','q2','q3'].forEach(function(id, i){
+      if (document.activeElement !== $(id)) $(id).value = qs[i];
+    });
+  }
+
+  /* ── 렌더: 표준 질문 10개 ── */
+  function renderStd(){
+    var v = vals();
+    var html = '';
+    STD_QUESTIONS.forEach(function(tpl, i){
+      var q = tpl.replace('{region}', v.region).replace('{cat}', v.cat).replace('{name}', v.name).replace('{kw}', v.kw);
+      html += '<div class="sq"><span>'+(i+1)+'. '+esc(q)+'</span><button type="button" class="btn small" data-copyq="'+esc(q)+'">복사</button></div>';
+    });
+    $('stdQ').innerHTML = html;
+  }
+
+  /* ── 렌더: 3번 기술 점검 ── */
+  function renderTech(){
+    var html = '';
+    TECH.forEach(function(item, i){
+      html += '<label><input type="checkbox" data-tech="'+i+'"'+(ST.tech[i]?' checked':'')+'>' +
+        '<span>'+esc(item.t)+'<small>'+esc(item.h)+'</small></span></label>';
+    });
+    $('techList').innerHTML = html;
+  }
+
+  /* ── 점수 계산 ── */
+  function score(){
+    var aSum = ST.aeo.reduce(function(a,b){ return a+b; }, 0);      // 0~20
+    var a = Math.round(aSum / 20 * 100);
+    var bSum = 0;
+    AIS.forEach(function(x){ bSum += ST.ai[x.id].reduce(function(p,c){ return p+c; }, 0); }); // 0~24
+    var b = Math.round(bSum / 24 * 100);
+    var tCount = ST.tech.filter(Boolean).length;                     // 0~8
+    var c = Math.round(tCount / 8 * 100);
+    var total = Math.round(a*0.5 + b*0.3 + c*0.2);
+    return {a:a, b:b, c:c, total:total, aSum:aSum, bSum:bSum, tCount:tCount};
+  }
+
+  function gradeOf(total){
+    if (total >= 80) return {t:'AI 검색 준비 완료 단계', d:'기본 구조가 갖춰졌어요. 이제 콘텐츠 양을 늘리고 월 1회 재측정하세요.', cls:'mint'};
+    if (total >= 55) return {t:'보완 필요 — 우선순위 3개부터', d:'아래 ‘오늘 할 일’ 3개만 고쳐도 4주 안에 점수가 크게 오릅니다.', cls:'gold'};
+    if (total >= 25) return {t:'기초 세팅이 먼저', d:'소개 한 문장·질문형 소제목·FAQ부터 순서대로 붙이세요.', cls:'gold'};
+    return {t:'아직 측정 전이거나 기초 단계', d:'위 10문항에 답하고 AI 4곳에 질문 3개를 물어본 뒤 결과를 보세요.', cls:'red'};
+  }
+
+  function nextActions(){
+    var out = [];
+    var s = score();
+    ST.aeo.forEach(function(v, i){
+      if (v < 2) out.push({p:(v===0?'red':'gold'), w:(2-v), txt:'<b>'+(i+1)+'. '+esc(AEO[i].t)+'</b> — '+esc(AEO[i].h)});
+    });
+    out.sort(function(x,y){ return y.w - x.w; });
+    var top = out.slice(0,3);
+    if (!top.length) top = [{p:'mint', txt:'준비도 10문항은 모두 통과예요. 이제 AI 4곳 측정 결과를 월 1회 기록하고, 질문을 5개로 늘려 보세요.'}];
+    var html = '<p style="margin:6px 0 2px;font-weight:800;font-size:14px">오늘 할 일 3개</p><ol>' +
+      top.map(function(x){ return '<li><span class="pill '+x.p+'">'+(x.p==='red'?'우선':(x.p==='gold'?'보완':'유지'))+'</span>'+x.txt+'</li>'; }).join('') + '</ol>';
+    if (s.b < 40 && s.bSum >= 0) {
+      html += '<p class="hint" style="margin:4px 0 0">AI 노출 점수가 낮다면: 위 표준 질문 10개를 ChatGPT·Claude·Gemini·Perplexity에 직접 물어보고, 내 브랜드가 안 나오는 질문을 블로그·홈페이지 소제목으로 그대로 옮겨 쓰는 것이 가장 빠른 방법이에요.</p>';
+    }
+    return html;
+  }
+
+  function renderScores(){
+    var s = score();
+    $('totalScore').textContent = s.total;
+    $('ring').style.setProperty('--v', s.total);
+    $('numA').textContent = s.a;
+    $('numB').textContent = s.b;
+    $('numC').textContent = s.c;
+    $('barA').style.width = s.a + '%';
+    $('barB').style.width = s.b + '%';
+    $('barC').style.width = s.c + '%';
+    var g = gradeOf(s.total);
+    $('grade').textContent = g.t;
+    $('gradeDesc').textContent = g.d;
+    $('grade').style.color = g.cls==='mint' ? '#157a5a' : (g.cls==='gold' ? '#a8761f' : '#c93b72');
+    $('resultGrade').textContent = '종합 ' + s.total + '점 · ' + g.t;
+    $('resultLine').textContent = '준비도 ' + s.a + '점 · 브랜드 노출 ' + s.b + '점 · 기술 점검 ' + s.tCount + '/8 통과';
+    $('nextBox').innerHTML = nextActions();
+    $('stA').textContent = s.a;
+    $('stB').textContent = s.b;
+    $('stT').textContent = s.total;
+  }
+
+  /* ── 이벤트 ── */
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || !t.name) {
+      if (t && t.type === 'checkbox' && t.dataset.tech !== undefined){
+        ST.tech[Number(t.dataset.tech)] = !!t.checked;
+        renderScores(); save();
+      }
+      return;
+    }
+    var m = /^aeo(\d+)$/.exec(t.name);
+    if (m){ ST.aeo[Number(m[1])] = Number(t.value); renderScores(); save(); return; }
+    var m2 = /^ai_([a-z]+)_(\d)$/.exec(t.name);
+    if (m2){ var id = m2[1], qi = Number(m2[2]); if (ST.ai[id]) ST.ai[id][qi] = Number(t.value); renderScores(); save(); return; }
+  });
+
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (!t || !t.id) return;
+    var map = {fName:'name', fCat:'cat', fRegion:'region', fKw:'kw', fQ:'q'};
+    if (map[t.id]){
+      ST.info[map[t.id]] = t.value;
+      renderQuestionInputs();
+      renderMatrix(); renderStd(); // 질문 문구 갱신 (선택값 유지)
+      save();
+    }
+    if (t.id === 'q1' || t.id === 'q2' || t.id === 'q3'){
+      var idx = {q1:0,q2:1,q3:2}[t.id];
+      var cur = currentQuestions();
+      cur[idx] = t.value;
+      ST.customQ = cur;
+      renderMatrix();
+      save();
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-copyq]') : null;
+    if (b){
+      copyText(b.getAttribute('data-copyq'), b);
+      return;
+    }
+  });
+
+  function copyText(text, btn){
+    function done(ok){
+      if (btn){ var old = btn.textContent; btn.textContent = ok ? '복사됨' : '복사 실패'; setTimeout(function(){ btn.textContent = old; }, 1300); }
+      if (!ok){
+        var msg = $('copyMsg');
+        if (msg){ msg.textContent = '복사가 막혔어요. 문장을 길게 눌러 직접 복사해 주세요.'; }
+      }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    } catch (err){ done(fallbackCopy(text)); }
+  }
+
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err){ return false; }
+  }
+
+  function summaryText(){
+    var v = vals(); var s = score(); var g = gradeOf(s.total);
+    var lines = [];
+    lines.push('[AI 검색 노출 무료 진단 결과]');
+    lines.push('상호: ' + v.name + ' / 업종: ' + v.cat + ' / 지역: ' + v.region);
+    lines.push('기준일: ' + new Date().toISOString().slice(0,10));
+    lines.push('종합 ' + s.total + '점 (' + g.t + ')');
+    lines.push('- AEO 준비도: ' + s.a + '점 (10문항 중 합계 ' + s.aSum + '/20)');
+    lines.push('- 브랜드 노출 점수: ' + s.b + '점 (AI 4곳 × 질문 3개, ' + s.bSum + '/24)');
+    lines.push('- 기술 점검: ' + s.tCount + '/8 통과');
+    lines.push('');
+    lines.push('■ 준비도 문항');
+    AEO.forEach(function(it, i){ lines.push((i+1) + '. [' + ['아니오','일부','예'][ST.aeo[i]] + '] ' + it.t); });
+    lines.push('');
+    lines.push('■ AI 검색 인용 여부');
+    AIS.forEach(function(a){
+      lines.push('- ' + a.n + ': ' + ST.ai[a.id].map(function(x){ return OPT[x][0]; }).join(' / '));
+    });
+    lines.push('');
+    lines.push('■ 기술 점검');
+    TECH.forEach(function(it, i){ lines.push((ST.tech[i] ? '[O] ' : '[ ] ') + it.t); });
+    lines.push('');
+    lines.push('※ 이 결과는 측정·점검이며 순위·노출을 보장하지 않습니다. · 민키앤코 실무지원');
+    return lines.join('\n');
+  }
+
+  /* ── 저장/복원 ── */
+  var KEY = 'aeo_self_check_v1';
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (err) {}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o) return;
+      if (o.info) ST.info = Object.assign(ST.info, o.info);
+      if (Array.isArray(o.aeo) && o.aeo.length === AEO.length) ST.aeo = o.aeo.map(function(x){ return Number(x)||0; });
+      if (Array.isArray(o.tech) && o.tech.length === TECH.length) ST.tech = o.tech.map(Boolean);
+      if (o.ai) AIS.forEach(function(a){ if (Array.isArray(o.ai[a.id]) && o.ai[a.id].length===3) ST.ai[a.id] = o.ai[a.id].map(function(x){ return Number(x)||0; }); });
+      if (o.customQ) ST.customQ = o.customQ;
+      if (o.questions) ST.questions = o.questions;
+    } catch (err) {}
+  }
+
+  /* ── 초기화 ── */
+  function init(){
+    load();
+    $('fName').value = ST.info.name || '';
+    $('fCat').value = ST.info.cat || '';
+    $('fRegion').value = ST.info.region || '';
+    $('fKw').value = ST.info.kw || '';
+    $('fQ').value = ST.info.q || '';
+    renderAEO(); renderTech(); renderQuestionInputs();
+    if (ST.questions && ST.questions.length === 3){
+      $('q1').value = ST.questions[0]; $('q2').value = ST.questions[1]; $('q3').value = ST.questions[2];
+    }
+    renderMatrix(); renderStd(); renderScores();
+
+    $('btnPrint').addEventListener('click', function(){ try { window.print(); } catch (err) {} });
+    $('btnReset').addEventListener('click', function(){
+      if (typeof window.confirm === 'function' && !window.confirm('입력한 내용을 모두 지우고 처음부터 시작할까요?')) return;
+      ST = {info:{name:'',cat:'',region:'',kw:'',q:''}, aeo:new Array(AEO.length).fill(0), ai:{}, tech:new Array(TECH.length).fill(false)};
+      AIS.forEach(function(a){ ST.ai[a.id] = [0,0,0]; });
+      ['fName','fCat','fRegion','fKw','fQ'].forEach(function(id){ $(id).value = ''; });
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      renderAEO(); renderTech(); renderQuestionInputs(); renderMatrix(); renderStd(); renderScores();
+      $('copyMsg').textContent = '';
+    });
+    $('btnCopy').addEventListener('click', function(){
+      copyText(summaryText(), this);
+      $('copyMsg').textContent = '결과 요약을 복사했어요. 상담 시 그대로 붙여넣어 주세요.';
+    });
+    $('btnGoResult').addEventListener('click', function(){
+      var el = $('s4'); if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    // q1~q3 manual edits → keep matrix questions aligned
+    ['q1','q2','q3'].forEach(function(id, i){
+      $(id).addEventListener('change', function(){
+        ST.questions = [$('q1').value, $('q2').value, $('q3').value];
+        save();
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
